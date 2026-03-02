@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me?</title>
+
+<style>
+*{
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow:hidden;
+}
+
+.container{
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:90%;
+  max-width:400px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+img{
+  width:100%;
+  max-width:250px;
+  border-radius:15px;
+}
+
+h2{
+  margin:20px 0;
+  color:#ff4d6d;
+}
+
+.buttons{
+  margin-top:20px;
+  display:flex;
+  gap:15px;
+  justify-content:center;
+}
+
+button{
+  padding:10px 22px;
+  font-size:16px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yes{
+  background:#ff4d6d;
+  color:#fff;
+}
+
+.no{
+  background:#ddd;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* Confetti hearts */
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+  <img id="img" src="images.jfif">
+  <h2 id="text">Do you love me? 👀💕</h2>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClick()">Yes</button>
+    
+    <button class="no" id="noBtn" onclick="noClick()" onmouseover="runAway()">No</button>
+  </div>
+</div>
+<script>
+let noCount = 0;
+
+function noClick(){
+  noCount++;
+
+  if(noCount === 1){
+    document.getElementById("img").src = "sad.jfif";
+    document.getElementById("text").innerText = "Think Again 🥺";
+  }
+  else if(noCount === 2){
+    document.getElementById("img").src = "crying.jfif";
+    document.getElementById("text").innerText = "Say yes or yes 😭";
+  }
+}
+
+function runAway(){
+  if(noCount >= 2){   // 2 NO ke baad hi active
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.position = "absolute";
+
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+}
+
+function yesClick(){
+  document.body.innerHTML = `
+    <div class="container">
+      <img src="ilu.jpg">
+      <h2>Oh I already knew it <br>I love you too Mery Gulab Jamun 😭💗💋</h2>
+    </div>
+  `;
+  startConfetti();
+}
+
+function startConfetti(){
+  for(let i=0;i<50;i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖💋💗🎊";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = Math.random()*3 + 2 + "s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
